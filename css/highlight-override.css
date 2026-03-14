@@ -1,0 +1,160 @@
+/* =============================================================
+   代码块增强样式
+   ============================================================= */
+
+/* ── 0. 代码块专用颜色变量（仅作用于 wrapper 内，不影响其他元素）── */
+:root[color-mode="light"] .code-block-wrapper {
+    --code-border: rgba(0, 0, 0, 0.06);
+    --code-num-bg: #f3f4f6;
+}
+:root[color-mode="dark"] .code-block-wrapper {
+    --code-border: rgba(255, 255, 255, 0.07);
+    --code-num-bg: #2f3541;
+}
+
+/* ── 1. 外层容器 ── */
+.code-block-wrapper {
+    position: relative;
+    margin: 0 0 24px 0;
+    border-radius: 8px;
+    border: 1px solid var(--code-border);
+    overflow: hidden;
+}
+
+/* ── 2. 操作栏 ── */
+.code-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    height: 30px;
+    background-color: var(--code-num-bg);
+    border-bottom: 1px solid var(--code-border);
+    user-select: none;
+}
+.code-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.code-lang-label {
+    font-size: 12px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    color: var(--color-text-sub);
+    text-transform: lowercase;
+    letter-spacing: 0.03em;
+}
+.code-dots {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+.code-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.code-dots .dot-red    { background: #ff5f57; }
+.code-dots .dot-yellow { background: #febc2e; }
+.code-dots .dot-green  { background: #28c840; }
+
+.code-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.code-toolbar-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    font-size: 11px;
+    line-height: 1;
+    color: var(--color-text-sub);
+    background: transparent;
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    white-space: nowrap;
+}
+.code-toolbar-btn:hover {
+    color: var(--color-text-a-hover);
+    border-color: var(--color-text-sub);
+    background: var(--bg-text-md-code);
+}
+.code-toolbar-btn.copy-success {
+    color: #28c840;
+    border-color: #28c840;
+}
+
+/* ── 3. pre / code 重置（消除所有来自主题 CSS 的干扰）── */
+.markdown-body pre {
+    background-color: transparent !important;
+    padding: 0 !important;
+    margin-bottom: 0 !important;
+    border-radius: 0 !important;
+    font-size: unset !important;
+    line-height: unset !important;
+    overflow: visible !important;
+}
+.code-block-wrapper pre {
+    margin: 0 !important;
+    overflow: visible !important;
+}
+
+/* ── 4. 代码内容区 ── */
+.code-body-wrap {
+    overflow-x: auto;
+}
+.code-body-wrap.is-collapsed {
+    overflow: hidden;
+    max-height: calc(10 * 20px + 16px); /* fallback，JS 会精确覆盖 */
+}
+
+/*
+   行号对齐核心方案：
+   用 CSS counter + ::before 伪元素把行号渲染在代码流内部，
+   行号与对应代码行天然同行，不依赖外部 div 的字号/行高对齐。
+*/
+.code-block-wrapper pre code {
+    /* 完全接管字号、行高，不受任何 .markdown-body pre 继承影响 */
+    display: block !important;
+    padding: 8px 0 !important;  /* 上下留白；左右由 .code-line 控制 */
+    font-size: 13px !important;
+    line-height: 20px !important;       /* 固定 px，行号与代码共用同一值 */
+    white-space: pre !important;
+    overflow-x: visible !important;
+    background: unset;
+    color: unset;
+    counter-reset: code-line-counter;
+}
+
+/* 每一行的容器 */
+.code-line {
+    display: block;
+    padding: 0 20px 0 0;  /* 右侧留出内边距 */
+}
+
+/* 行号（::before 伪元素，与代码同行，天然对齐）*/
+.code-line::before {
+    counter-increment: code-line-counter;
+    content: counter(code-line-counter);
+    display: inline-block;
+    width: 2.8em;
+    padding-right: 10px;
+    margin-right: 10px;
+    text-align: right;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-text-sub);
+    opacity: 0.45;
+    user-select: none;
+    border-right: 1px solid var(--code-border);
+    /* 行号背景色 */
+    background-color: var(--code-num-bg);
+    /* 向左延伸填满（因为 pre 左边没有 padding）*/
+    box-shadow: -20px 0 0 20px var(--code-num-bg);
+}

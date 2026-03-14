@@ -1,0 +1,991 @@
+/* 主题额外样式 */
+
+/* 文章页宽度分阶段控制 */
+.container.post-details {
+  width: 55%;
+  max-width: 1000px;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .header {
+    padding: 30px 0;
+  }
+  
+  .header .avatar img {
+    height: 80px;
+    width: auto;
+  }
+
+  .header .avatar .nickname {
+    font-size: 1.6rem;
+  }
+  
+  .post-details .post-title {
+    font-size: 1.8rem;
+  }
+  
+  .post-attach {
+    flex-direction: column;
+  }
+  
+  .post-attach .post-pubtime,
+  .post-attach .post-tags,
+  .post-attach .post-categories {
+    padding: 5px 0;
+  }
+}
+
+/* 文章目录响应式 */
+@media (max-width: 1200px) {
+  .post-catalog {
+    display: none;
+  }
+  
+  .btn-catalog {
+    display: block;
+  }
+}
+
+/* 目录隐藏后的中屏阶段 */
+@media (max-width: 1200px) and (min-width: 889px) {
+  .container.post-details {
+    width: 75%;
+  }
+
+  .prev-or-next .post-attach-center {
+    display: none;
+  }
+}
+
+@media (max-width: 888px) {
+  .container.post-details {
+    width: 90%;
+  }
+
+  .prev-or-next {
+    display: none;
+  }
+}
+
+/* 移动端导航 */
+@media (max-width: 480px) {
+  .navbar ul li {
+    font-size: 1.4rem;
+    margin: 0 8px;
+  }
+}
+
+/* 文章内容优化 */
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+  margin-top: 24px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.markdown-body h1 {
+  font-size: 2em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--color-divider-md-border);
+}
+
+.markdown-body h2 {
+  font-size: 1.5em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--color-divider-md-border);
+}
+
+.markdown-body h3 {
+  font-size: 1.25em;
+}
+
+.markdown-body h4 {
+  font-size: 1em;
+}
+
+.markdown-body p {
+  margin-bottom: 16px;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  padding-left: 2em;
+  margin-bottom: 16px;
+}
+
+.markdown-body li {
+  margin: 0.25em 0;
+}
+
+.markdown-body blockquote {
+  margin: 0 0 16px 0;
+  padding: 15px;
+  color: var(--color-block-md-quote);
+  border-left: 0.25em solid var(--color-text-base);
+  background: var(--bg-block-md-quote);
+  border-radius: 3px;
+}
+
+.markdown-body code {
+  padding: 3px 5px;
+  margin: 0 2px;
+  font-size: 85%;
+  border-radius: 3px;
+  background-color: var(--bg-text-md-code);
+  color: var(--color-text-md-code);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+}
+
+.markdown-body pre {
+  padding: 16px;
+  overflow: auto;
+  font-size: 85%;
+  line-height: 1.45;
+  background-color: var(--bg-block-md-pre);
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.markdown-body pre code {
+  background-color: transparent;
+  padding: 0;
+  margin: 0;
+  font-size: 100%;
+}
+
+.markdown-body img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 16px auto;
+  border-radius: 4px;
+}
+
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+
+.markdown-body table th,
+.markdown-body table td {
+  padding: 6px 13px;
+  border: 1px solid var(--color-border-md-table);
+}
+
+.markdown-body table th {
+  font-weight: 600;
+  background-color: var(--bg-block-md-table-2);
+}
+
+.markdown-body table tr {
+  background-color: var(--bg-block-md-table);
+}
+
+.markdown-body table tr:nth-child(2n) {
+  background-color: var(--bg-block-md-table-2);
+}
+
+.markdown-body hr {
+  height: 0.25em;
+  padding: 0;
+  margin: 24px 0;
+  background-color: var(--color-divider-md-border);
+  border: 0;
+}
+
+/* 链接样式 */
+.markdown-body a {
+  color: var(--color-text-a);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-text-a);
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.markdown-body a:hover {
+  color: var(--color-text-a-hover);
+  border-bottom-color: var(--color-text-a-hover);
+}
+
+/* 分页样式优化 */
+.post-navigation a {
+  display: inline-block;
+  padding: 5px 15px;
+  border: 1px solid var(--color-divider-md-border);
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+.post-navigation a:hover {
+  background-color: var(--color-text-a);
+  color: var(--bg-body);
+}
+
+/* 评论分页 */
+#comments .page-navigator {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  text-align: center;
+}
+
+#comments .page-navigator li {
+  display: inline-block;
+  margin: 0 5px;
+}
+
+#comments .page-navigator a {
+  padding: 5px 12px;
+  border: 1px solid var(--color-divider-md-border);
+  border-radius: 4px;
+  color: var(--color-text-a);
+}
+
+#comments .page-navigator a:hover {
+  background-color: var(--color-text-a);
+  color: var(--bg-body);
+}
+
+#comments .page-navigator .current a {
+  background-color: var(--color-text-a);
+  color: var(--bg-body);
+}
+
+/* 友链样式 */
+.friend-list {
+  margin-bottom: 30px;
+}
+
+.friend-list-item {
+  padding: 15px 10px;
+  border-bottom: 1px dashed var(--color-divider-md-border);
+}
+
+.friend-list-item:last-child {
+  border-bottom: none;
+}
+
+.friend-list-item .site-path {
+  color: var(--color-text-base);
+  font-size: 1.4rem;
+}
+
+.friend-list-item .card-meta {
+  margin-top: 8px;
+  font-size: 1.3rem;
+  color: var(--color-text-sub);
+}
+
+/* 分类和标签页样式 */
+.category-index,
+.tag-index {
+  padding: 0 40px;
+}
+
+.category-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.category-list-item {
+  font-size: 1.6rem;
+  padding: 5px 0;
+  color: var(--color-text-a);
+}
+
+.category-list-item::before {
+  content: "• ";
+  color: var(--color-text-base);
+}
+
+.category-list-item a {
+  color: var(--color-text-a);
+  transition: color 0.3s;
+}
+
+.category-list-item a:hover {
+  color: var(--color-text-a-hover);
+}
+
+.category-list-count,
+.tag-list-count {
+  padding: 0 2px;
+  color: #aaa;
+  font-size: 1.2rem;
+  vertical-align: super;
+}
+
+.tag-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tag-list-item {
+  display: inline-block;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  font-size: 1.6rem;
+}
+
+.tag-list-item a {
+  color: var(--color-text-a);
+  transition: color 0.3s;
+}
+
+.tag-list-item a:hover {
+  color: var(--color-text-a-hover);
+}
+
+/* 搜索高亮 */
+.search-keyword {
+  background-color: var(--bg-text-md-code);
+  color: var(--color-text-md-code);
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(144, 147, 153, 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(144, 147, 153, 0.8);
+}
+
+/* 回到顶部按钮动画 */
+.back-to-top {
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.back-to-top:hover {
+  transform: translateY(-3px);
+}
+
+.prev-or-next .post-foot-prev, .prev-or-next .post-foot-next {
+  white-space: nowrap;
+  width: 120px;
+  flex-shrink: 0;
+}
+
+/* 左边按钮区域 - 内容靠左 */
+.prev-or-next .post-foot-next {
+  text-align: left;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* 右边按钮区域 - 内容靠右 */
+.prev-or-next .post-foot-prev {
+  text-align: right;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.prev-or-next .post-foot-prev a,
+.prev-or-next .post-foot-next a {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text-a);
+  font-size: 1.5rem;
+}
+
+.prev-or-next .post-foot-prev a:hover,
+.prev-or-next .post-foot-next a:hover {
+  color: var(--color-text-a-hover);
+}
+
+.prev-or-next .post-foot-prev i,
+.prev-or-next .post-foot-next i {
+  margin: 0 5px;
+}
+
+.post-attach-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  flex: 1;
+  font-size: 1.4rem;
+  color: var(--color-text-a);
+}
+
+.post-attach-center .post-pubtime,
+.post-attach-center .post-tags,
+.post-attach-center .post-categories {
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+}
+
+/* 工具栏图标悬停效果 */
+.tools-bar-item {
+  transition: transform 0.2s, color 0.2s;
+}
+
+.tools-bar-item:hover {
+  transform: scale(1.1);
+}
+
+/* 导航栏悬停效果 */
+.navbar ul li a {
+  position: relative;
+  transition: color 0.3s;
+}
+
+.navbar ul li a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-text-a);
+  transition: width 0.3s;
+}
+
+.navbar ul li a:hover::after {
+  width: 100%;
+}
+
+/* 文章列表悬停效果 */
+.post-item {
+  transition: transform 0.2s;
+}
+
+.post-item:hover {
+  transform: translateX(5px);
+}
+
+/* 响应式图片 */
+.markdown-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 代码块复制按钮样式已移至 highlight-override.css */
+
+/* 深色模式下的特殊调整 */
+:root[color-mode="dark"] .markdown-body img {
+  background-color: transparent;
+}
+
+:root[color-mode="dark"] .btn-catalog {
+  background-color: rgba(46, 52, 64, 0.8);
+}
+
+:root[color-mode="dark"] .post-catalog {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* 移动端文章目录按钮 */
+@media (max-width: 888px) {
+  .btn-catalog {
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 4px;
+  }
+  
+  :root[color-mode="dark"] .btn-catalog {
+    background-color: rgba(46, 52, 64, 0.8);
+  }
+}
+
+/* 打印样式 */
+@media print {
+  .tools-bar,
+  .navbar,
+  .footer,
+  .post-catalog {
+    display: none;
+  }
+  
+  .container {
+    width: 100%;
+  }
+  
+  .markdown-body {
+    font-size: 12pt;
+  }
+}
+
+/* ==================== 评论样式 ==================== */
+.comments-container {
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 1px solid var(--color-divider-md-border);
+}
+
+.comments-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--color-text-a);
+}
+
+/* 评论列表
+ * Typecho 输出: <ol class="comment-list"><li class="comment-body ...">
+ * .comment-body 就是 <li> 本身，内部有 .comment-author / .comment-meta /
+ * .comment-content / .comment-reply / .comment-children
+ */
+.comment-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* comment-body 即 <li> 本身 */
+.comment-body {
+  list-style: none;
+  position: relative;
+  padding: 16px 0 16px 56px;
+  border-bottom: 1px dashed var(--color-divider-md-border);
+}
+
+.comment-body:last-child {
+  border-bottom: none;
+}
+
+/* 头像 - 绝对定位于 <li> 左侧 */
+.comment-author span[itemprop="image"] {
+  position: absolute;
+  left: 0;
+  top: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.comment-author span[itemprop="image"] img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 作者行：头像右侧，作者名 + 时间同行 */
+.comment-author {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  min-height: 20px;
+}
+
+/* 作者名称 */
+.comment-author .fn {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: var(--color-text-a);
+}
+
+.comment-author .fn a {
+  color: var(--color-text-a);
+}
+
+/* 评论时间 */
+.comment-meta {
+  font-size: 1.2rem;
+  color: var(--color-text-sub);
+}
+
+.comment-meta a {
+  color: var(--color-text-sub);
+}
+
+/* 审核提示 */
+.comment-awaiting-moderation {
+  font-size: 1.2rem;
+  color: #e6a23c;
+}
+
+/* 评论内容 */
+.comment-content {
+  margin-top: 6px;
+  font-size: 1.5rem;
+  line-height: 1.7;
+  color: var(--color-text-md-content);
+}
+
+.comment-content p {
+  margin: 0 0 8px 0;
+}
+
+.comment-content p:last-child {
+  margin-bottom: 0;
+}
+
+.comment-reply-target {
+  display: inline;
+  color: #7eaedb;
+}
+
+/* 评论回复按钮 */
+.comment-reply {
+  margin-top: 6px;
+}
+
+.comment-reply a {
+  font-size: 1.2rem;
+  color: var(--color-text-base);
+}
+
+.comment-reply a:hover {
+  color: var(--color-text-a-hover);
+}
+
+/* 子评论容器
+ * Typecho threadedComments() 输出与顶层相同的 before/after，
+ * 即 <ol class="comment-list"> 包在 <div class="comment-children"> 内
+ */
+.comment-children {
+  margin-top: 8px;
+  margin-left: -56px; /* 抵消父级 padding-left，让子评论顶格后再缩进 */
+  padding-left: 16px;
+  border-left: 2px solid var(--color-divider-md-border);
+}
+
+/* 子评论的 <li.comment-body> */
+.comment-children .comment-body {
+  padding-left: 48px;
+  border-bottom: none;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.comment-children .comment-body + .comment-body {
+  border-top: 1px dashed var(--color-divider-md-border);
+}
+
+.comment-children .comment-author span[itemprop="image"] {
+  width: 32px;
+  height: 32px;
+  top: 10px;
+}
+
+.comment-children .comment-author .fn {
+  font-size: 1.3rem;
+}
+
+.comment-children .comment-meta {
+  font-size: 1.1rem;
+}
+
+.comment-children .comment-content {
+  font-size: 1.4rem;
+}
+
+/* 更深层子评论 */
+.comment-children .comment-children {
+  margin-left: -48px;
+}
+
+.comment-children .comment-children .comment-body {
+  padding-left: 42px;
+}
+
+.comment-children .comment-children .comment-author span[itemprop="image"] {
+  width: 28px;
+  height: 28px;
+}
+
+/* 评论分页 */
+#comments .page-navigator {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  text-align: center;
+}
+
+#comments .page-navigator li {
+  display: inline-block;
+  margin: 0 5px;
+  border: none;
+  padding: 0;
+}
+
+#comments .page-navigator a {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid var(--color-divider-md-border);
+  border-radius: 4px;
+  color: var(--color-text-a);
+  font-size: 1.4rem;
+}
+
+#comments .page-navigator a:hover {
+  background-color: var(--color-text-a);
+  color: var(--bg-body);
+  text-decoration: none;
+}
+
+#comments .page-navigator .current a {
+  background-color: var(--color-text-a);
+  color: var(--bg-body);
+}
+
+/* 评论表单 */
+.respond {
+  margin-top: 30px;
+  padding-top: 20px;
+}
+
+.respond h3 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--color-text-a);
+}
+
+.comment-login-info {
+  font-size: 1.4rem;
+  color: var(--color-text-base);
+  margin-bottom: 15px;
+}
+
+.comment-login-info a {
+  color: var(--color-text-a);
+}
+
+.comment-form-item {
+  margin-bottom: 15px;
+}
+
+.comment-form-item label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 1.4rem;
+  color: var(--color-text-base);
+  font-weight: 500;
+}
+
+.comment-form-item label.required::after {
+  content: " *";
+  color: #e74c3c;
+}
+
+.comment-form-item .text,
+.comment-form-item .textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-divider-md-border);
+  border-radius: 4px;
+  font-size: 1.4rem;
+  background-color: var(--bg-body);
+  color: var(--color-text-a);
+  box-sizing: border-box;
+  font-family: inherit;
+  line-height: 1.6;
+}
+
+.comment-form-item .text:focus,
+.comment-form-item .textarea:focus {
+  outline: none;
+  border-color: var(--color-text-a);
+}
+
+.comment-form-item .textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.comment-form-item .submit {
+  padding: 10px 25px;
+  background-color: var(--color-text-a);
+  color: var(--bg-body);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1.4rem;
+  font-weight: 500;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.comment-form-item .submit:hover {
+  background-color: var(--color-text-a-hover);
+  transform: translateY(-1px);
+}
+
+/* 评论已关闭提示 */
+.comment-closed {
+  font-size: 1.4rem;
+  color: var(--color-text-sub);
+  text-align: center;
+  padding: 20px;
+}
+
+/* 响应式评论 */
+@media (max-width: 768px) {
+  .comments-container {
+    margin-top: 20px;
+    padding-top: 20px;
+  }
+
+  .comments-title {
+    font-size: 1.6rem;
+  }
+
+  .comment-body {
+    padding: 12px 0 12px 44px;
+  }
+
+  .comment-author span[itemprop="image"] {
+    width: 32px;
+    height: 32px;
+    top: 12px;
+  }
+
+  .comment-author .fn {
+    font-size: 1.3rem;
+  }
+
+  .comment-meta {
+    font-size: 1.1rem;
+  }
+
+  .comment-content {
+    font-size: 1.4rem;
+  }
+
+  .comment-children {
+    margin-left: -44px;
+    padding-left: 12px;
+  }
+
+  .comment-children .comment-body {
+    padding-left: 38px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .comment-children .comment-author span[itemprop="image"] {
+    width: 26px;
+    height: 26px;
+    top: 8px;
+  }
+
+  .comment-children .comment-children {
+    margin-left: -38px;
+  }
+
+  .comment-children .comment-children .comment-body {
+    padding-left: 32px;
+  }
+
+  .comment-children .comment-children .comment-author span[itemprop="image"] {
+    width: 22px;
+    height: 22px;
+  }
+
+  .comment-form-item .text,
+  .comment-form-item .textarea {
+    font-size: 1.4rem;
+  }
+}
+
+/* 取消回复链接 */
+#cancel-comment-reply-link {
+  font-size: 1.3rem;
+  color: var(--color-text-sub);
+  margin-left: 10px;
+}
+
+#cancel-comment-reply-link:hover {
+  color: var(--color-text-a-hover);
+}
+
+/* ==================== 密码保护文章样式 ==================== */
+.post-password-form {
+  padding: 40px 20px;
+  text-align: center;
+  background-color: var(--bg-block-md-quote);
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.post-password-notice {
+  font-size: 1.6rem;
+  color: var(--color-text-base);
+  margin-bottom: 20px;
+}
+
+.post-password-form .comment-form-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.post-password-form label {
+  font-size: 1.4rem;
+  color: var(--color-text-base);
+}
+
+.post-password-form .text {
+  padding: 10px 12px;
+  border: 1px solid var(--color-divider-md-border);
+  border-radius: 4px;
+  font-size: 1.4rem;
+  background-color: var(--bg-body);
+  color: var(--color-text-a);
+  width: 200px;
+  max-width: 100%;
+}
+
+.post-password-form .text:focus {
+  outline: none;
+  border-color: var(--color-text-a);
+}
+
+.post-password-form .submit {
+  padding: 10px 20px;
+  background-color: var(--color-text-a);
+  color: var(--bg-body);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1.4rem;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+
+.post-password-form .submit:hover {
+  background-color: var(--color-text-a-hover);
+}
+
+/* ==================== 评论徽章 ==================== */
+.comment-badge {
+  font-size: 1.2rem;
+  margin-left: 3px;
+}
+
+.badge-owner {
+  color: #e6a23c;
+}
+
+.badge-author {
+  color: #67c23a;
+}
+

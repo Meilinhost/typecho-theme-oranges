@@ -175,10 +175,25 @@ $(document).ready(function() {
         });
     });
     
-    // 移动端目录按钮
-    if (btnCatalog && postCatalog) {
-        btnCatalog.addEventListener('click', function() {
-            postCatalog.classList.toggle('hidden');
-        });
-    }
+   // 移动端目录按钮
+if (btnCatalog && postCatalog) {
+    btnCatalog.addEventListener('click', function(e) {
+        e.stopPropagation();
+        postCatalog.classList.toggle('hidden');
+    });
+
+    // 1. 点菜单外面关闭
+    document.addEventListener('click', function(e) {
+        if (window.innerWidth > 888) return;
+        if (postCatalog.classList.contains('hidden')) return;
+        if (postCatalog.contains(e.target) || btnCatalog.contains(e.target)) return;
+        postCatalog.classList.add('hidden');
+    });
+
+    // 2. 点目录里某一条，跳转后关闭
+    document.getElementById('catalog-content').addEventListener('click', function(e) {
+        if (!e.target.closest('.toc-link')) return;
+        if (window.innerWidth <= 888) postCatalog.classList.add('hidden');
+    });
+}
 });

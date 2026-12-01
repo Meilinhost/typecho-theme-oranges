@@ -64,7 +64,8 @@ $this->need('header.php');
     </div>
     
     <?php if (!$this->hidden && $this->options->siteFeatures && in_array('enableCatalog', $this->options->siteFeatures)): ?>
-    <div class="post-catalog" id="post-catalog">
+    <div class="post-<div id="btn-catalog" class="btn-catalog"><i class="iconfont icon-catalog"></i></div>
+<div class="post-catalog hidden" id="post-catalog">catalog" id="post-catalog">
         <div class="title">目录</div>
         <div class="catalog-content" id="catalog-content"></div>
     </div>

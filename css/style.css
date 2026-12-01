@@ -36,7 +36,7 @@
   }
 }
 
-/* 文章目录响应式 */
+/* /* 文章目录响应式 */
 @media (max-width: 1200px) {
   .post-catalog {
     display: none;
@@ -45,7 +45,7 @@
   .btn-catalog {
     display: block;
   }
-}
+} */
 
 /* 目录隐藏后的中屏阶段 */
 @media (max-width: 1200px) and (min-width: 889px) {
